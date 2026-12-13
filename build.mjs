@@ -1,8 +1,27 @@
-import { cp, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, rm, access } from "node:fs/promises";
 import { build } from "esbuild";
+
 await rm("www", { recursive: true, force: true });
 await mkdir("www", { recursive: true });
-await cp("web", "www", { recursive: true });
+
+const files = [
+  "index.html",
+  "style.css",
+  "app.js",
+  "gps.js",
+  "manifest.webmanifest",
+  "sw.js"
+];
+
+for (const file of files) {
+  await cp(file, `www/${file}`);
+}
+
+try {
+  await access("assets");
+  await cp("assets", "www/assets", { recursive: true });
+} catch {}
+
 await build({
   entryPoints: ["geo-bridge.js"],
   bundle: true,
@@ -10,4 +29,5 @@ await build({
   outfile: "www/geo-bridge.js",
   platform: "browser"
 });
-console.log("Run With Jerry 2.0 web assets prepared in www/");
+
+console.log("Run With Jerry: build selesai!");
