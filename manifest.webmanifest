@@ -1,0 +1,9 @@
+{
+  "name": "Run With Jerry",
+  "short_name": "Run With Jerry",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#12382d",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

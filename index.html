@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d25">
+<meta name="description" content="Run With Jerry — teman berlari, membangun kebiasaan, dan menjaga kebugaran.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+<title>Run With Jerry</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Run With Jerry beranda"><span class="brand-mark">↗</span><span>RUN WITH <b>JERRY</b><small>MOVE • GROW • REPEAT</small></span></a>
+    <div class="top-actions"><span class="streak-pill">🔥 <b id="topStreak">0</b></span><button class="avatar" id="openProfile" aria-label="Profil">J</button></div>
+  </header>
+
+  <main>
+    <section class="view active" id="view-home">
+      <div class="welcome-row">
+        <div><p class="eyebrow">YOUR FITNESS JOURNEY</p><h1>Setiap langkah<br><span>punya arti.</span></h1><p class="muted">Hai, <b id="helloName">Jerry</b>. Siap bergerak hari ini?</p></div>
+        <div class="runner-art" aria-hidden="true"><div class="sun"></div><span>🏃</span><i class="orbit orbit-a"></i><i class="orbit orbit-b"></i></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-copy"><span class="tag tag-orange">MISI HARI INI</span><h2 id="homeMission">Mulai dengan 1 langkah</h2><p id="homeMissionText">Selesaikan sesi latihan kecilmu dan kumpulkan XP.</p><button class="btn btn-light" data-go="program">Lihat program <span>→</span></button></div>
+        <div class="hero-badge"><span>🏅</span><b id="homeLevel">LEVEL 1</b><small>NEW RUNNER</small></div>
+        <div class="hero-swoosh"></div>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card stat-green"><span class="stat-icon">🏃</span><strong id="homeSessions">0</strong><small>Sesi selesai</small></article>
+        <article class="stat-card stat-blue"><span class="stat-icon">📍</span><strong id="homeDistance">0.0</strong><small>Total kilometer</small></article>
+        <article class="stat-card stat-orange"><span class="stat-icon">⚡</span><strong id="homeXp">0</strong><small>Total XP</small></article>
+      </div>
+      <div class="section-title"><div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>Perjalananmu</h2></div><button class="text-btn" data-go="progress">Detail →</button></div>
+      <article class="card progress-card">
+        <div class="progress-top"><div><b>Level <span id="progressLevel">1</span> · <span id="levelName">New Runner</span></b><p class="muted tiny">Terus bergerak untuk membuka level berikutnya.</p></div><div class="xp-circle" id="xpPercent">0%</div></div>
+        <div class="xp-track"><span id="xpBar"></span></div><div class="progress-bottom"><small id="xpCurrent">0 XP</small><small id="xpNext">100 XP menuju level 2</small></div>
+      </article>
+      <div class="section-title"><div><p class="eyebrow">SMALL WINS MATTER</p><h2>Checklist hari ini</h2></div><span class="date-chip" id="todayLabel"></span></div>
+      <div class="card checklist-card" id="dailyChecklist"></div>
+      <div class="section-title"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>Mulai dengan aman</h2></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="gps"><span class="quick-icon q-blue">📍</span><b>Rekam lari</b><small>GPS & statistik</small></button>
+        <button class="quick-card" data-go="nutrition"><span class="quick-icon q-orange">🥗</span><b>Atur nutrisi</b><small>Ide menu harian</small></button>
+        <button class="quick-card" data-go="water"><span class="quick-icon q-purple">💧</span><b>Minum air</b><small>Jaga hidrasi</small></button>
+        <button class="quick-card" data-go="journal"><span class="quick-icon q-green">📔</span><b>Tulis jurnal</b><small>Catat perjalanan</small></button>
+      </div>
+      <p class="quote">“Kamu tidak harus berlari jauh hari ini. Kamu hanya perlu memberi dirimu kesempatan untuk mulai.”</p>
+    </section>
+
+    <section class="view" id="view-program">
+      <div class="page-heading"><p class="eyebrow">BUILD YOUR FOUNDATION</p><h1>Program <span>8 minggu</span></h1><p class="muted">Program lari-jalan untuk pemula. Ulangi minggu bila tubuh belum siap.</p></div>
+      <div class="week-selector" id="weekSelector"></div>
+      <article class="card workout-feature">
+        <div class="workout-top"><span class="tag tag-green" id="programWeekTag">MINGGU 1</span><span class="muted tiny">3 sesi / minggu</span></div>
+        <h2 id="programTitle">1 menit lari + 2 menit jalan</h2><p class="muted" id="programRounds">6 putaran</p>
+        <div class="workout-visual"><div class="workout-person">🏃‍♂️</div><div><b>Fokus minggu ini</b><p id="programFocus">Bangun kebiasaan dan kenali ritme tubuh.</p></div></div>
+        <div class="steps-list"><div><span>01</span><p><b>Pemanasan</b><small>Jalan santai dan gerak dinamis selama 5–8 menit.</small></p></div><div><span>02</span><p><b>Sesi utama</b><small>Ikuti interval lari dan jalan sesuai program.</small></p></div><div><span>03</span><p><b>Pendinginan</b><small>Jalan perlahan 5 menit, lalu peregangan ringan.</small></p></div></div>
+        <button class="btn btn-primary full" id="startProgramTimer">Mulai timer minggu ini →</button>
+      </article>
+      <div class="section-title"><div><p class="eyebrow">CONSISTENCY OVER INTENSITY</p><h2>Jadwal mingguan</h2></div><span class="muted tiny" id="weekDoneCount">0/3 selesai</span></div>
+      <div class="card" id="weekChecklist"></div>
+      <div class="section-title"><div><p class="eyebrow">BEFORE YOU MOVE</p><h2>Persiapan pra-lari</h2></div></div>
+      <div class="card" id="preRunChecklist"></div>
+      <div class="section-title"><div><p class="eyebrow">RECOVER WITH CARE</p><h2>Pendinginan pasca-lari</h2></div></div>
+      <div class="card" id="postRunChecklist"></div>
+      <div class="note-banner"><span>💡</span><p><b>Dengarkan tubuhmu.</b> Istirahat bila nyeri, pusing, atau merasa tidak sehat. Kemajuan tidak harus selalu berarti menambah intensitas.</p></div>
+    </section>
+
+    <section class="view" id="view-timer">
+      <div class="page-heading"><p class="eyebrow">INTERVAL TRAINING</p><h1>Timer <span>lari-jalan</span></h1><p class="muted">Atur ritme latihanmu. Aktifkan suara untuk pengingat pergantian fase.</p></div>
+      <article class="timer-panel">
+        <div class="timer-orbit"></div><span class="tag tag-orange" id="timerPhase">SIAP MEMULAI</span><div class="timer-clock" id="timerClock">00:00</div><p id="timerDetail">Atur interval lalu tekan mulai.</p>
+        <div class="timer-dots" id="timerDots"></div>
+        <div class="timer-actions"><button class="btn btn-light" id="timerStart">▶ Mulai</button><button class="btn btn-glass" id="timerPause">Ⅱ Jeda</button><button class="btn btn-glass" id="timerReset">↻ Reset</button></div>
+      </article>
+      <article class="card settings-card"><div class="section-title"><div><p class="eyebrow">CUSTOM SESSION</p><h2>Pengaturan interval</h2></div></div>
+        <div class="field-grid"><label>Lari (menit)<input id="runMins" type="number" min="1" max="30" value="1"></label><label>Jalan (menit)<input id="walkMins" type="number" min="1" max="15" value="2"></label><label>Putaran<input id="rounds" type="number" min="1" max="12" value="6"></label></div>
+        <label class="switch-row"><span><b>Pengingat suara</b><small>Ucapkan pergantian fase bila didukung perangkat.</small></span><input type="checkbox" id="voiceCue" checked><i></i></label>
+      </article>
+    </section>
+
+    <section class="view" id="view-gps">
+      <div class="page-heading"><p class="eyebrow">TRACK YOUR OUTDOOR RUN</p><h1>GPS <span>tracker</span></h1><p class="muted">Rekam jarak dan rute lari. Gunakan di area aman dan terbuka.</p></div>
+      <div class="gps-map-wrap"><div id="map"></div><div class="map-label"><span class="live-dot"></span> LIVE ROUTE</div></div>
+      <div class="gps-metrics">
+        <div><small>JARAK</small><strong><span id="gpsDistance">0.00</span><em>km</em></strong></div>
+        <div><small>DURASI</small><strong id="gpsDuration">00:00</strong></div>
+        <div><small>PACE</small><strong id="gpsPace">—</strong><small>min/km</small></div>
+        <div><small>KECEPATAN</small><strong><span id="gpsSpeed">0.0</span></strong><small>km/jam</small></div>
+      </div>
+      <article class="card gps-control-card"><div class="gps-status-row"><span class="live-dot"></span><b id="gpsStatus">SIAP MEREKAM</b></div><p class="muted tiny" id="gpsMessage">GPS memerlukan izin lokasi. Sinyal dapat dipengaruhi gedung dan cuaca.</p><div class="timer-actions"><button class="btn btn-primary" id="gpsStart">● Mulai GPS</button><button class="btn btn-soft" id="gpsPause" disabled>Jeda</button><button class="btn btn-outline" id="gpsFinish" disabled>Selesai</button></div></article>
+      <div class="section-title"><div><p class="eyebrow">YOUR RUN HISTORY</p><h2>Riwayat lari</h2></div><span class="muted tiny" id="gpsRunCount">0 rekaman</span></div><div id="gpsHistory" class="history-list"></div>
+    </section>
+
+    <section class="view" id="view-nutrition">
+      <div class="page-heading"><p class="eyebrow">FUEL YOUR BODY</p><h1>Nutrisi <span>seimbang</span></h1><p class="muted">Ide menu Indonesia dan internasional. Sesuaikan porsi dengan kebutuhan, selera, dan kondisi tubuh.</p></div>
+      <div class="nutrition-hero"><div><span class="tag tag-orange">DAILY FUEL</span><h2>Makan baik,<br>bergerak nyaman.</h2><p>Pilih makanan beragam dan cukupkan energi.</p></div><span class="nutrition-emoji">🥑</span></div>
+      <div class="filter-row"><button class="filter-chip active" data-food-filter="all">Semua</button><button class="filter-chip" data-food-filter="indonesia">Indonesia</button><button class="filter-chip" data-food-filter="international">Internasional</button></div>
+      <div class="meal-list" id="mealList"></div>
+      <article class="card add-meal-card"><h3>Tambah menu sendiri</h3><div class="field-grid"><label>Nama makanan<input id="newMealName" placeholder="Contoh: nasi pecel"></label><label>Waktu makan<select id="newMealTime"><option>Sarapan</option><option>Makan siang</option><option>Camilan</option><option>Makan malam</option></select></label><label>Jenis menu<select id="newMealOrigin"><option value="indonesia">Indonesia</option><option value="international">Internasional</option></select></label></div><button class="btn btn-primary full" id="addMeal">＋ Tambahkan menu</button></article>
+      <div class="note-banner"><span>🥣</span><p><b>Catatan:</b> ini ide menu umum, bukan rencana medis atau target kalori. Jika punya alergi, pantangan, atau kebutuhan khusus, sesuaikan menu dan minta saran tenaga kesehatan/gizi.</p></div>
+    </section>
+
+    <section class="view" id="view-water">
+      <div class="page-heading"><p class="eyebrow">HYDRATION HABIT</p><h1>Jaga <span>hidrasi</span></h1><p class="muted">Catat air minum sepanjang hari dan sesuaikan kebutuhan dengan aktivitas serta cuaca.</p></div>
+      <article class="water-card"><div class="water-glass">💧</div><p class="eyebrow">AIR MINUM HARI INI</p><div class="water-total"><b id="waterTotal">0</b><span>ml</span></div><div class="water-track"><span id="waterBar"></span></div><p id="waterGoalText">Target harian yang kamu atur: 2.000 ml</p><div class="water-actions"><button class="btn btn-light" data-water="150">+150 ml</button><button class="btn btn-light" data-water="250">+250 ml</button><button class="btn btn-light" data-water="500">+500 ml</button></div></article>
+      <article class="card settings-card"><div class="section-title"><div><p class="eyebrow">YOUR DAILY GOAL</p><h2>Target hidrasi</h2></div></div><label>Target air minum (ml)<input id="waterGoal" type="number" min="500" max="6000" step="100" value="2000"></label><button class="btn btn-outline full" id="saveWaterGoal">Simpan target</button><button class="text-btn danger" id="resetWater">Reset catatan hari ini</button></article>
+      <div class="note-banner"><span>🌤️</span><p>Cuaca panas, durasi olahraga, dan banyak berkeringat dapat meningkatkan kebutuhan cairan. Minum bertahap dan jangan memaksakan jumlah berlebihan.</p></div>
+    </section>
+
+    <section class="view" id="view-progress">
+      <div class="page-heading"><p class="eyebrow">CELEBRATE YOUR PROGRESS</p><h1>Statistik <span>perjalanan</span></h1><p class="muted">Lihat konsistensi, jarak, dan pencapaianmu dari waktu ke waktu.</p></div>
+      <div class="stat-grid progress-stats"><article class="stat-card stat-green"><span class="stat-icon">🏅</span><strong id="progressSessions">0</strong><small>Sesi latihan</small></article><article class="stat-card stat-blue"><span class="stat-icon">🛣️</span><strong id="progressKm">0.00</strong><small>Km tercatat GPS</small></article><article class="stat-card stat-purple"><span class="stat-icon">⚡</span><strong id="progressXp">0</strong><small>XP terkumpul</small></article></div>
+      <article class="card chart-card"><div class="section-title"><div><p class="eyebrow">WEEKLY ACTIVITY</p><h2>Aktivitas mingguan</h2></div></div><div class="bar-chart" id="weeklyChart"></div><div class="chart-legend"><span><i></i> Sesi checklist</span><span><i></i> Aktivitas latihan</span></div></article>
+      <div class="section-title"><div><p class="eyebrow">UNLOCK YOUR POTENTIAL</p><h2>Lencana pencapaian</h2></div></div><div class="badge-grid" id="achievementGrid"></div>
+    </section>
+
+    <section class="view" id="view-journal">
+      <div class="page-heading"><p class="eyebrow">REFLECT & REMEMBER</p><h1>Jurnal <span>perjalanan</span></h1><p class="muted">Catat bagaimana tubuh dan pikiranmu setelah bergerak.</p></div>
+      <article class="card journal-form"><div class="field-grid"><label>Tanggal<input type="date" id="journalDate"></label><label>Energi setelah latihan<select id="journalMood"><option value="😊">😊 Segar</option><option value="🙂">🙂 Baik</option><option value="😐">😐 Biasa</option><option value="😴">😴 Lelah</option></select></label><label>Durasi tidur (jam)<input type="number" id="sleepHours" min="0" max="24" step="0.5" placeholder="Contoh: 7.5"></label><label>Tingkat kelelahan<select id="fatigueLevel"><option value="Rendah">Rendah</option><option value="Sedang" selected>Sedang</option><option value="Tinggi">Tinggi</option></select></label></div><label>Catatan<textarea id="journalNote" rows="4" placeholder="Apa yang terasa menyenangkan? Apa yang ingin diperbaiki?"></textarea></label><button class="btn btn-primary full" id="saveNote">Simpan catatan +10 XP</button><p class="muted tiny" id="journalStatus"></p></article>
+      <div class="section-title"><div><p class="eyebrow">YOUR STORY</p><h2>Catatan sebelumnya</h2></div></div><div class="history-list" id="journalHistory"></div>
+      <button class="btn btn-outline full" id="exportData">↓ Ekspor data Run With Jerry</button>
+    </section>
+
+    <section class="view" id="view-profile">
+      <div class="page-heading"><p class="eyebrow">YOUR PERSONAL SPACE</p><h1>Profil <span>pelari</span></h1><p class="muted">Atur data dasar dan preferensi latihanmu.</p></div>
+      <article class="card profile-card"><div class="profile-avatar">🏃</div><h2 id="profileDisplayName">Jerry</h2><span class="tag tag-green" id="profileLevel">LEVEL 1 · NEW RUNNER</span><div class="profile-fields"><label>Nama panggilan<input id="profileName" maxlength="24" value="Jerry"></label><div class="field-grid"><label>Tinggi badan (cm)<input id="profileHeight" type="number" min="100" max="230" placeholder="Opsional"></label><label>Berat badan (kg)<input id="profileWeight" type="number" min="25" max="300" step="0.1" placeholder="Opsional"></label></div><label>Tujuan utama<select id="profileGoal"><option value="habit">Membangun kebiasaan</option><option value="stamina">Meningkatkan stamina</option><option value="health">Menjaga kebugaran</option><option value="distance">Menambah jarak lari</option></select></label><button class="btn btn-primary full" id="saveProfile">Simpan profil</button></div></article>
+      <article class="card settings-card"><h3>Data & privasi</h3><p class="muted tiny">Data disimpan di penyimpanan lokal perangkat ini. Ekspor cadangan secara berkala jika ingin memindahkannya ke perangkat lain.</p><button class="btn btn-outline full" id="exportData2">Ekspor cadangan JSON</button><label class="btn btn-outline full import-label">Impor cadangan JSON<input id="importData" type="file" accept="application/json"></label><button class="text-btn danger" id="clearData">Hapus semua data aplikasi</button></article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="nav-item active" data-view="home"><span>⌂</span><small>Home</small></button>
+    <button class="nav-item" data-view="program"><span>▦</span><small>Program</small></button>
+    <button class="nav-item nav-run" data-view="gps"><span>▶</span><small>Run</small></button>
+    <button class="nav-item" data-view="nutrition"><span>♧</span><small>Nutrisi</small></button>
+    <button class="nav-item" data-view="progress"><span>◷</span><small>Progres</small></button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="geo-bridge.js"></script>
+<script src="app.js"></script>
+<script src="gps.js"></script>
+</body></html>

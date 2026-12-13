@@ -1,0 +1,11 @@
+{
+  "appId": "com.runwithjerry.app",
+  "appName": "Run With Jerry",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "Geolocation": {
+      "permissions": ["location"]
+    }
+  }
+}
